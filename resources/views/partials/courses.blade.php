@@ -57,7 +57,7 @@
                 $hasFullAccess = auth()->check() && auth()->user()->hasFullAccess();
             @endphp
 
-            @if ($isLanguageMatch && $hasFullAccess)
+            @if ($isLanguageMatch || $hasFullAccess)
                 @php
                     $isCourseLocked = false;
                     if (auth()->check()) {

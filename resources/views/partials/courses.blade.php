@@ -52,12 +52,18 @@
     <div id="courses-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
         @foreach ($courses as $course)
             @php
-                $student = auth()->user()?->student;
-                $isLanguageMatch = $student?->language == $course->language || $student?->language == 'both';
-                $hasFullAccess = auth()->check() && auth()->user()->hasFullAccess();
+                $user = auth()->user();
+                $student = $user?->student;
+                $studentLanguage = $student?->language;
+
+                // Considera 'both' ou idioma exato; ajuste conforme os valores salvos em $student->language
+                $isLanguageMatch = $studentLanguage === $course->language || $studentLanguage === 'both';
+
+                // Acesso total apenas quando o usuário tem hasFullAccess() E o curso é do idioma dele
+                $hasFullAccessForCourse = $user && $user->hasFullAccess() && $isLanguageMatch;
             @endphp
 
-            @if ($isLanguageMatch || $hasFullAccess)
+            @if ($isLanguageMatch || $hasFullAccessForCourse)
                 @php
                     $isCourseLocked = false;
                     if (auth()->check()) {
@@ -135,7 +141,7 @@
                                         $isModuleLocked = false;
                                         $pendingLessons = collect();
 
-                                        if (auth()->check() && !$hasFullAccess && $index > 0) {
+                                        if (auth()->check() && !$hasFullAccessForCourse && $index > 0) {
                                             $previousClass = $course->classes[$index - 1];
                                             if (!$previousClass->isCompletedByStudent(auth()->id())) {
                                                 $isModuleLocked = true;

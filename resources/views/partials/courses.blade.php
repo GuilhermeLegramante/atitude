@@ -159,6 +159,11 @@
                                                 }
                                             }
                                         }
+
+                                        if($course->description == 'Basic I')
+                                        {
+                                            $isModuleLocked = false;
+                                        }
                                     @endphp
 
                                     <div

@@ -160,7 +160,7 @@
                                             }
                                         }
 
-                                        if($course->description == 'Basic I')
+                                        if($course->name == 'Basic I')
                                         {
                                             $isModuleLocked = false;
                                         }
